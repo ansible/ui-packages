@@ -61,6 +61,8 @@ jobs:
       - run: npm run build
       - name: Validate package type exports
         run: npm run attw
+      - name: Validate package manifests
+        run: npm run publint
 
   test:
     name: Test (Node ${{ matrix.node-version }})
