@@ -28,6 +28,9 @@
     "vitest:ui": "vitest --ui",
     "depcheck": "npx depcheck --oneline --ignore-patterns=.__mf__temp,dist"
   },
+  "nx": {
+    "includedScripts": []
+  },
   "dependencies": {
     "@ansible/ui-plugin-pf5": "^0.2.7",
     "@ansible/ui-plugin-sdk": "^0.2.6",
@@ -38,8 +41,8 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2",
-    "vite": "^6.3.5",
+    "concurrently": "^9.2.5",
+    "vite": "^6.4.6",
     "vitest": "^4.1.12"
   }
 }
