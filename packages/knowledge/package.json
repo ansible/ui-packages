@@ -10,7 +10,8 @@
   "files": [
     "dist",
     "content",
-    "README.md"
+    "README.md",
+    "LICENSE.md"
   ],
   "type": "module",
   "exports": {

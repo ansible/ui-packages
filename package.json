@@ -51,6 +51,7 @@
     "lint-staged": "lint-staged",
     "static": "npm run check:agent-hook-policy && npm run tsc:agent-hooks && npm run eslint:agent-hooks && npm run prettier:agent-hooks && nx run-many --target tsc,prettier,eslint,depcheck,linkcheck",
     "attw": "nx run-many --target attw",
+    "publint": "nx run-many --target publint",
     "linkcheck": "nx run @ansible/md-link-lint:linkcheck"
   },
   "devDependencies": {

@@ -5,7 +5,14 @@ import type { Catalog, KnowledgeEntry } from './types.js'
 
 export type { Catalog, KnowledgeEntry, KnowledgeEntryKind } from './types.js'
 
-const contentRoot = resolve(fileURLToPath(new URL('../content/', import.meta.url)))
+/** Resolve generated content beside the built module or from the package root in Vitest. */
+function resolveContentRoot(): string {
+  const moduleUrl = new URL(import.meta.url)
+  if (moduleUrl.protocol !== 'file:') return resolve(process.cwd(), 'content')
+  return resolve(fileURLToPath(new URL('../content/', moduleUrl)))
+}
+
+const contentRoot = resolveContentRoot()
 
 /** Resolve a catalog entry and reject paths that escape the packaged content directory. */
 function contentPath(entry: KnowledgeEntry): string {

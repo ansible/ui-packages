@@ -106,6 +106,9 @@ jobs:
       - name: Test packages
         run: npm test
 
+      - name: Validate package manifests
+        run: npm run publint
+
       - name: Pack packages
         id: pack
         uses: changesets/action/pack@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
