@@ -38,6 +38,9 @@
     "vitest:ui": "vitest --ui",
     "depcheck": "npx depcheck"
   },
+  "nx": {
+    "tags": ["skip-workspace-checks"]
+  },
   "peerDependencies": {
     "@ansible/ui-plugin-loader": "^0.2.3",
     "@module-federation/enhanced": "^2.9.2",
