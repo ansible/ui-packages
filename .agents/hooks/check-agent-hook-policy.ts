@@ -105,9 +105,9 @@ const ansibleEslintScripts =
   isRecord(ansibleEslintPackage) && isRecord(ansibleEslintPackage.scripts) ? ansibleEslintPackage.scripts : {}
 if (
   ansibleEslintScripts['eslint:agent-hooks'] !==
-    'cd ../.. && node --experimental-strip-types packages/eslint-plugin/node_modules/eslint/bin/eslint.js --config packages/eslint-plugin/eslint.config.js --max-warnings 0 --report-unused-disable-directives .agents/hooks' ||
+    'cd ../.. && node --experimental-strip-types node_modules/eslint/bin/eslint.js --config packages/eslint-plugin/eslint.config.js --max-warnings 0 --report-unused-disable-directives .agents/hooks' ||
   ansibleEslintScripts['eslint:fix:agent-hooks'] !==
-    'cd ../.. && node --experimental-strip-types packages/eslint-plugin/node_modules/eslint/bin/eslint.js --config packages/eslint-plugin/eslint.config.js --fix .agents/hooks'
+    'cd ../.. && node --experimental-strip-types node_modules/eslint/bin/eslint.js --config packages/eslint-plugin/eslint.config.js --fix .agents/hooks'
 ) {
   policyErrors.push('Configure @ansible/eslint-plugin commands to lint and fix the shared TypeScript hook sources.')
 }

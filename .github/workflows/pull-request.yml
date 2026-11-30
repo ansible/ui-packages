@@ -83,10 +83,37 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
 
+  eslint-plugin-compat:
+    name: ESLint plugin (ESLint ${{ matrix.eslint-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        eslint-version: ['9.0.0', '9.39.5', '10.16.0']
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.23.4'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Install ESLint version for compatibility test
+        env:
+          ESLINT_VERSION: ${{ matrix.eslint-version }}
+        run: |
+          npm pkg set "devDependencies.eslint=$ESLINT_VERSION" --workspace=@ansible/eslint-plugin
+          npm install --ignore-scripts --workspace=@ansible/eslint-plugin
+      - run: npm run test:compat --workspace=@ansible/eslint-plugin
+
   required-checks:
     name: Gate
     if: always()
-    needs: [static-analysis, build, test]
+    needs: [static-analysis, build, test, eslint-plugin-compat]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
@@ -95,9 +122,10 @@ jobs:
           STATIC_ANALYSIS_RESULT: ${{ needs.static-analysis.result }}
           BUILD_RESULT: ${{ needs.build.result }}
           TEST_RESULT: ${{ needs.test.result }}
+          ESLINT_PLUGIN_COMPAT_RESULT: ${{ needs.eslint-plugin-compat.result }}
         run: |
           set -euo pipefail
-          if [[ "$STATIC_ANALYSIS_RESULT" != "success" || "$BUILD_RESULT" != "success" || "$TEST_RESULT" != "success" ]]; then
-            echo "Required jobs must all succeed (static-analysis=$STATIC_ANALYSIS_RESULT, build=$BUILD_RESULT, test=$TEST_RESULT)."
+          if [[ "$STATIC_ANALYSIS_RESULT" != "success" || "$BUILD_RESULT" != "success" || "$TEST_RESULT" != "success" || "$ESLINT_PLUGIN_COMPAT_RESULT" != "success" ]]; then
+            echo "Required jobs must all succeed (static-analysis=$STATIC_ANALYSIS_RESULT, build=$BUILD_RESULT, test=$TEST_RESULT, eslint-plugin-compat=$ESLINT_PLUGIN_COMPAT_RESULT)."
             exit 1
           fi

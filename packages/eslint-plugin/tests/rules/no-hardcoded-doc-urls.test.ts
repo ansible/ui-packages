@@ -1,4 +1,4 @@
-import { RuleTester } from './rule-tester.js'
+import { RuleTester } from '../eslint.js'
 
 import rule from '../../src/rules/no-hardcoded-doc-urls.js'
 

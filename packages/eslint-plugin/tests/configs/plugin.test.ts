@@ -1,10 +1,10 @@
-import { ESLint } from 'eslint'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+import { ESLint } from '../eslint.js'
 import ansible from '../../src/plugin.js'
 
 const packageJson = createRequire(import.meta.url)('../../package.json') as { version: string }

@@ -1,4 +1,4 @@
-import { RuleTester } from './rule-tester.js'
+import { RuleTester } from '../eslint.js'
 import parser from '@typescript-eslint/parser'
 
 import rule from '../../eslint-rules/no-ast-discriminator-strings.js'

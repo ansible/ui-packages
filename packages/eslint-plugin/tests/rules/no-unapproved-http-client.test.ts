@@ -1,5 +1,5 @@
 import parser from '@typescript-eslint/parser'
-import { RuleTester } from './rule-tester.js'
+import { RuleTester } from '../eslint.js'
 
 import rule from '../../src/rules/no-unapproved-http-client.js'
 

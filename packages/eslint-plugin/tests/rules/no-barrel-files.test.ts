@@ -1,4 +1,4 @@
-import { RuleTester } from './rule-tester.js'
+import { RuleTester } from '../eslint.js'
 import parser from '@typescript-eslint/parser'
 
 import rule from '../../src/rules/no-barrel-files.js'

@@ -1,7 +1,7 @@
-import { ESLint } from 'eslint'
 import { describe, expect, it } from 'vitest'
 import parser from '@typescript-eslint/parser'
 
+import { ESLint } from '../eslint.js'
 import ansible from '@ansible/eslint-plugin'
 
 describe('published ESLint package', () => {
