@@ -53,6 +53,11 @@
   "plugins": [
     {
       "plugin": "@nx/js/typescript",
+      "exclude": [
+        "packages/ui-plugin-loader/**/*",
+        "packages/ui-plugin-pf5/**/*",
+        "examples/ui-plugin-example-pf5/**/*"
+      ],
       "options": {
         "typecheck": {
           "targetName": "typecheck"

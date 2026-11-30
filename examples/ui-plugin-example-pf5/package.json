@@ -29,7 +29,7 @@
     "depcheck": "npx depcheck --oneline --ignore-patterns=.__mf__temp,dist"
   },
   "nx": {
-    "tags": ["skip-workspace-checks"]
+    "includedScripts": []
   },
   "dependencies": {
     "@ansible/ui-plugin-pf5": "^0.2.7",

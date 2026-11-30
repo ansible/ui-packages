@@ -39,7 +39,7 @@
     "depcheck": "npx depcheck"
   },
   "nx": {
-    "tags": ["skip-workspace-checks"]
+    "includedScripts": []
   },
   "peerDependencies": {
     "@ansible/ui-plugin-sdk": "^0.2.3",
