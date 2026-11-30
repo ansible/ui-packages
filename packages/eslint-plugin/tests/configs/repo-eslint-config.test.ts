@@ -1,8 +1,8 @@
-import { ESLint } from 'eslint'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
+import { ESLint } from '../eslint.js'
 // @ts-expect-error The JavaScript ESLint config intentionally has no declaration file.
 import repoEslintConfig from '../../eslint.config.js'
 
