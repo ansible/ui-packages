@@ -1,0 +1,20 @@
+[
+  {
+    "prompt": "Build a PatternFly list page with loaded, empty, and error states.",
+    "query": "build a PatternFly list page with loaded empty and error states",
+    "expectedId": "skills/frontend-build-ui-feature",
+    "requiredTerms": ["frontend-testing-guidelines", "toHaveNoViolations"]
+  },
+  {
+    "prompt": "Build a form modal with validation and accessibility coverage.",
+    "query": "build a form modal with validation and accessibility tests",
+    "expectedId": "skills/frontend-build-ui-feature",
+    "requiredTerms": ["react-hook-form", "toHaveNoViolations"]
+  },
+  {
+    "prompt": "Run a Playwright end-to-end test without exposing secrets.",
+    "query": "run a Playwright end-to-end test without exposing secrets",
+    "expectedId": "skills/frontend-run-e2e",
+    "requiredTerms": ["never print secrets", "one command"]
+  }
+]

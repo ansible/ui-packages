@@ -1,0 +1,61 @@
+{
+  "name": "@ansible/frontend-knowledge",
+  "version": "0.0.0",
+  "private": false,
+  "description": "Searchable catalog of portable frontend skills and guidance",
+  "license": "MIT",
+  "bin": {
+    "frontend-knowledge": "./dist/server.js"
+  },
+  "files": [
+    "dist",
+    "content",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "rm -rf dist content README.md",
+    "tsc": "tsc --noEmit && tsc --noEmit --project tsconfig.node.json",
+    "prepare-content": "tsx --tsconfig tsconfig.node.json scripts/prepare-content.ts",
+    "build": "npm run prepare-content && tsdown --config tsdown.config.ts src/index.ts src/server.ts",
+    "watch": "npm run prepare-content && tsdown --config tsdown.config.ts src/index.ts src/server.ts --watch",
+    "test": "npm run prepare-content && vitest run",
+    "vitest": "npm run prepare-content && vitest run",
+    "eslint": "eslint --max-warnings 0 --report-unused-disable-directives src scripts test tsdown.config.ts",
+    "prettier": "prettier --check src scripts test docs knowledge tsconfig.json tsconfig.node.json tsdown.config.ts package.json",
+    "prettier:fix": "prettier --write src scripts test docs knowledge tsconfig.json tsconfig.node.json tsdown.config.ts package.json",
+    "depcheck": "depcheck",
+    "prepack": "npm run build",
+    "publint": "publint --pack npm --strict",
+    "attw": "attw --pack . --profile esm-only"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@types/node": "26.3.0",
+    "publint": "0.3.8",
+    "tsdown": "0.22.14",
+    "tsx": "4.23.13",
+    "typescript": "7.0.2",
+    "vitest": "4.1.11"
+  },
+  "engines": {
+    "node": "^22.23.4 || >=24"
+  }
+}
