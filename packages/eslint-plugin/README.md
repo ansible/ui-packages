@@ -126,6 +126,67 @@ to check calls and references to the global fetch function, including aliases,
 callbacks, `window.fetch`, `globalThis.fetch`, and destructuring. Enable
 `disallowXMLHttpRequest` to check that browser API too.
 
+## Module boundaries
+
+Use the exported createModuleBoundariesConfig factory to apply a deny-by-default
+module policy to a project's own layout. It allows cross-module imports only
+through configured public-entry files, checks unresolved local imports, and
+reports source files outside the configured modules. The TypeScript parser
+remains consumer-provided; the package supplies the boundary plugin and
+TypeScript resolver.
+
+```js
+import ansible, { createModuleBoundariesConfig } from '@ansible/eslint-plugin'
+import tseslint from 'typescript-eslint'
+
+export default [
+  ...tseslint.configs.recommended,
+  ...ansible.configs.recommended,
+  createModuleBoundariesConfig({
+    rootPath: import.meta.dirname,
+    files: ['src/**/*.{ts,tsx}'],
+    modulePatterns: ['src/features/*'],
+    publicEntryPatterns: ['src/features/*/public.ts'],
+    tsconfigPath: 'tsconfig.json',
+    exceptions: ['src/features/legacy/integration-shim.ts'],
+  }),
+  {
+    rules: {
+      '@ansible/no-barrel-files': 'error',
+    },
+  },
+]
+```
+
+For workspaces, configure the package folders and public source files:
+
+```js
+createModuleBoundariesConfig({
+  rootPath: import.meta.dirname,
+  files: ['packages/**/*.{ts,tsx}'],
+  modulePatterns: ['packages/*'],
+  publicEntryPatterns: ['packages/*/src/public.ts'],
+  tsconfigPath: 'tsconfig.json',
+})
+```
+
+The public source file should define the module API. A file that only forwards
+exports remains subject to @ansible/no-barrel-files. Each exception applies to
+that file as an importer of module internals; other modules still cannot import
+it. Keep exceptions narrow and temporary. Make sure the files option covers all
+source paths that should be checked so no-unknown-files can catch unclassified
+files.
+
+The default policy fails closed for unresolved TypeScript aliases. If a local
+alias is reported as unresolved, confirm that tsconfigPath points to the
+consuming project's tsconfig and that its paths and workspace package exports
+match the application resolver. See the
+[module boundary decision note](./docs/module-boundaries-decision.md) for the
+tool comparison and timing method.
+
+The plugin 7.x and resolver 4.x dependencies support this package's Node
+22.23.4/24 and ESLint 9/10 ranges.
+
 ## Compatibility
 
 The declared Node engine range is `^22.23.4 || >=24`.
