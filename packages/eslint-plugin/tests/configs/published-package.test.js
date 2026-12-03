@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest'
 import parser from '@typescript-eslint/parser'
 
 import { ESLint } from '../eslint.js'
-import ansible from '@ansible/eslint-plugin'
+import ansible, { createModuleBoundariesConfig } from '@ansible/eslint-plugin'
 
 describe('published ESLint package', () => {
-  it('exports the rules and opt-in configs', () => {
+  it('exports the rules, opt-in configs, and module-boundary factory', () => {
+    expect(typeof createModuleBoundariesConfig).toBe('function')
     expect(Object.keys(ansible.rules ?? {})).toContain('require-function-jsdoc')
     expect(Object.keys(ansible.rules ?? {})).toContain('no-hardcoded-api-prefix')
     expect(Object.keys(ansible.rules ?? {})).toContain('no-hardcoded-doc-urls')

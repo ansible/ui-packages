@@ -6,6 +6,7 @@
     "eslint",
     "eslint-plugin",
     "flat-config",
+    "module-boundaries",
     "no-barrel-files",
     "no-hardcoded-api-prefix",
     "no-hardcoded-doc-urls",
@@ -22,7 +23,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "docs/module-boundaries-decision.md"
   ],
   "type": "module",
   "exports": {
@@ -48,11 +50,13 @@
     "eslint:agent-hooks": "cd ../.. && node --experimental-strip-types node_modules/eslint/bin/eslint.js --config packages/eslint-plugin/eslint.config.js --max-warnings 0 --report-unused-disable-directives .agents/hooks",
     "eslint:fix:agent-hooks": "cd ../.. && node --experimental-strip-types node_modules/eslint/bin/eslint.js --config packages/eslint-plugin/eslint.config.js --fix .agents/hooks",
     "vitest": "vitest run --environment node",
-    "prettier": "prettier --check README.md eslint-rules src tests package.json tsconfig.json tsconfig.test.json eslint.config.js .attw.json",
-    "depcheck": "depcheck --ignores @ansible/eslint-plugin"
+    "prettier": "prettier --check README.md docs/module-boundaries-decision.md eslint-rules src tests package.json tsconfig.json tsconfig.test.json eslint.config.js .attw.json",
+    "depcheck": "depcheck --ignores @ansible/eslint-plugin,eslint-import-resolver-typescript"
   },
   "dependencies": {
-    "@typescript-eslint/types": "^8.74.0"
+    "@typescript-eslint/types": "^8.74.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-boundaries": "^7.4.5"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
