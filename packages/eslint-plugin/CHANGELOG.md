@@ -1,5 +1,12 @@
 # @ansible/eslint-plugin
 
+## 0.2.0
+
+### Minor Changes
+
+- 3fa15aa: Add support for ESLint 9 consumers while retaining ESLint 10 support.
+- 8332934: `@ansible/no-unapproved-http-client` detects aliases of the global fetch API when disallowFetch is enabled.
+
 ## 0.1.0
 
 ### Minor Changes
