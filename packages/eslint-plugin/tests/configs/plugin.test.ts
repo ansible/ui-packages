@@ -7,9 +7,16 @@ import { describe, expect, it } from 'vitest'
 import { ESLint } from '../eslint.js'
 import ansible from '../../src/plugin.js'
 
-const packageJson = createRequire(import.meta.url)('../../package.json') as { version: string }
+const packageJson = createRequire(import.meta.url)('../../package.json') as {
+  peerDependencies: { eslint: string }
+  version: string
+}
 
 describe('plugin export', () => {
+  it('declares ESLint 9 and 10 peer support for ansible-ui consumers', () => {
+    expect(packageJson.peerDependencies.eslint).toBe('^9.0.0 || ^10.0.0')
+  })
+
   it('exports the plugin rules and opt-in configs', () => {
     expect(ansible.meta).toMatchObject({
       name: '@ansible/eslint-plugin',

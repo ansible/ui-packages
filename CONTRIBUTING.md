@@ -22,8 +22,8 @@ GitHub Actions also runs the relevant checks for pull requests.
 ## Changesets
 
 Add a Changeset for every release-worthy change to a Changesets-managed
-package. See [RELEASING.md](RELEASING.md) for package ownership and the current
-release boundary. Publishing is disabled unless a separate change enables it.
+package. See [RELEASING.md](RELEASING.md) for package ownership, the version
+pull request flow, npm publishing, and trusted publisher requirements.
 
 When a publish job runs, it sends a Slack notification after successful
 publication. Configure `SLACK_WEBHOOK_URL` as a repository GitHub Actions
