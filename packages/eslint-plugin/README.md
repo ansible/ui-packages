@@ -5,8 +5,11 @@ Portable custom ESLint rules for Ansible frontend packages.
 ## Install
 
 ```bash
-npm install --save-dev @ansible/eslint-plugin eslint@^10
+npm install --save-dev @ansible/eslint-plugin eslint@"^9 || ^10"
 ```
+
+Use a single major line if your project pins ESLint explicitly, for example
+`eslint@^9` on ansible-ui or `eslint@^10` on newer workspaces.
 
 ## Use
 
@@ -130,10 +133,10 @@ callbacks, `window.fetch`, `globalThis.fetch`, and destructuring. Enable
 
 The declared Node engine range is `^22.23.4 || >=24`.
 
-| Requirement | Supported range           | CI coverage                           |
-| ----------- | ------------------------- | ------------------------------------- |
-| Node.js     | `>=22.23.4 <23` or `>=24` | Node `22.23.4` and latest `24.x`      |
-| ESLint      | `^10.0.0`                 | `10.11.0` from the workspace lockfile |
+| Requirement | Supported range           | CI coverage                            |
+| ----------- | ------------------------- | -------------------------------------- |
+| Node.js     | `>=22.23.4 <23` or `>=24` | Node `22.23.4` and latest `24.x`       |
+| ESLint      | `^9.0.0 \|\| ^10.0.0`     | `9.0.0`, `9.39.5`, and `10.16.0` in CI |
 
 The TypeScript parser is consumer-provided and is not part of this package's
 compatibility matrix. The plugin test suite exercises JavaScript with ESLint's
