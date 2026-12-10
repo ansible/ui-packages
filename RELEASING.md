@@ -29,9 +29,8 @@ The [Changesets workflow](.github/workflows/changesets.yml) runs on every push
 to `main`. It selects one of two modes:
 
 1. **Version** — Pending changeset files exist on `main`. The workflow opens or
-   updates a pull request titled `chore(release): version packages` that bumps
-   package versions and updates changelogs. Review and merge that pull request
-   when the release is ready.
+   updates a version pull request that bumps package versions and updates
+   changelogs. Review and merge that pull request when the release is ready.
 2. **Publish** — `main` reflects a merged version pull request and no pending
    changesets remain. The workflow builds and tests packages, packs release
    artifacts, publishes to the public npm registry, pushes git tags, and creates
@@ -40,13 +39,14 @@ to `main`. It selects one of two modes:
 Publishing uses [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers)
 (OIDC from GitHub Actions), not a long-lived `NPM_TOKEN`. Configure a trusted
 publisher on npm for each Changesets-owned package before its first automated
-release. The publish job requires npm 11.5.1 or newer. See the [Changesets
+release. The publish job checks the npm version required for Trusted Publishing;
+see the **Check npm Trusted Publishing support** step in
+[changesets.yml](.github/workflows/changesets.yml). See the [Changesets
 automating guide](https://changesets.dev/guide/automating#trusted-publishing)
 for registry setup and workflow details.
 
 After a successful publish, the workflow notifies Slack with the published
-package versions and a link to the workflow run. Maintain `SLACK_WEBHOOK_URL` as
-a repository Actions secret; see [CONTRIBUTING.md](CONTRIBUTING.md#changesets).
+package versions and a link to the workflow run.
 
 The version job needs GitHub Actions permission to create pull requests. It uses
 the GitHub API to create version commits, which receive a verified GitHub
