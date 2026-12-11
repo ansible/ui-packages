@@ -16,6 +16,8 @@ export {
   noUnapprovedHttpClient,
   requireFunctionJsdoc,
 }
+export { createModuleBoundariesConfig } from './module-boundaries.ts'
+export type { ModuleBoundariesOptions } from './module-boundaries.ts'
 
 // Read the version rather than repeating it, so a Changeset release cannot
 // leave `meta.version` behind. `src` and `dist` are both one level below the
